@@ -28,11 +28,18 @@ func main() {
 	}
 	defer db.Close()
 
-	// Initialize repositories
-	userRepo := repository.NewUserRepository(db)
+	// // Initialize repositories
+	// userRepo := repository.NewUserRepository(db)
 
-	// Initialize services
-	authService := service.NewAuthService(userRepo, cfg)
+	// // Initialize services
+	// authService := service.NewAuthService(userRepo, cfg)
+
+	// Initialize repositories
+    userRepo := repository.NewUserRepository(db)
+    refreshTokenRepo := repository.NewRefreshTokenRepository(db)
+
+    // Initialize services with both repositories
+    authService := service.NewAuthService(userRepo, refreshTokenRepo, cfg)
 
 	// Initialize handlers
 	authHandler := handlers.NewAuthHandler(authService)
@@ -40,6 +47,8 @@ func main() {
 	// Setup routes
 	http.HandleFunc("/register", authHandler.Register)
 	http.HandleFunc("/login", authHandler.Login)
+	// Add refresh token endpoint
+    http.HandleFunc("/refresh-token", authHandler.RefreshToken)
 	http.HandleFunc("/protected", middleware.AuthMiddleware(cfg, func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("You have access to this protected route!"))
 	}))

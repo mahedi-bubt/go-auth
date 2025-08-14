@@ -18,7 +18,13 @@ type ApiResponse struct {
 type LoginResponse struct {
     AccessToken  string `json:"accessToken"`
     RefreshToken string `json:"refreshToken"`
-    User         UserResponse `json:"user"`
+    // User         UserResponse `json:"user"`
+    ID        int       `json:"id"`
+	Username  string    `json:"username"`
+	Email     string    `json:"email"`
+	Role      string    `json:"role"`
+	CreatedAt time.Time `json:"created_at"`
+
 }
 
 // Refresh token model for database
