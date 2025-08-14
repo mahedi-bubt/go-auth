@@ -13,12 +13,16 @@ func WriteJSON(w http.ResponseWriter, statusCode int, data interface{}) {
     json.NewEncoder(w).Encode(data)
 }
 
-func SuccessResponse(w http.ResponseWriter, message string, data interface{}) {
+func SuccessResponse(w http.ResponseWriter, message string, data ...interface{}) {
+	var respData interface{} = nil
+    if len(data) > 0 {
+        respData = data[0]
+    }
     response := models.ApiResponse{
         Success:    true,
         StatusCode: http.StatusOK,
         Message:    message,
-        Data:       data,
+        Data:       respData,
         Timestamp:  time.Now(),
     }
     WriteJSON(w, http.StatusOK, response)

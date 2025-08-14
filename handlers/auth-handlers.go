@@ -31,14 +31,15 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
         return
     }
 
-    user, err := h.authService.Register(&req)
+    _, err := h.authService.Register(&req)
     if err != nil {
         http.Error(w, err.Error(), http.StatusBadRequest)
         return
     }
 
-    w.Header().Set("Content-Type", "application/json")
-    json.NewEncoder(w).Encode(user)
+    utils.SuccessResponse(w, "Registration successful", nil)
+    // w.Header().Set("Content-Type", "application/json")
+    // json.NewEncoder(w).Encode(user)
 }
 
 // Login handles user login requests
